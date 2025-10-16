@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/owl.theme.default.min.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+
+<body>
+    <div class="container d-flex justify-content-center align-items-center">
+        <div class="main">
+            <div class="game_box col-12 rounded-4 mt-5 pt-3 pb-4 px-4 d-flex flex-column row-gap-2">
+                <h3 class="text-center">Tic-Tac-toe</h3>
+                <form action="#" class="d-flex flex-column justify-content-center align-items-center row-gap-3">
+                    <div class="game col-12 d-flex flex-wrap row-gap-2 column-gap-1 justify-content-between">
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                        <button class="btn col-3 border-0 rounded-2 d-flex justify-content-center align-items-center">
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="reset_new_btns d-flex justify-content-center align-items-center column-gap-4 mt-2">
+                <button id="reset_btn" class="border-0 rounded-2 px-3 py-1">Reset Game</button>
+                <button id="new_btn" class="border-0 rounded-2 px-3 py-1">New Game</button>
+            </div>
+            <div class="text-box hide text-center mt-2">
+                <h6 class="text col-12">Winner</h6>
+            </div>
+        </div>
+    </div>
+    <script>
+        let btns = document.querySelectorAll(".btn");
+        let textbox = document.querySelector(".text-box");
+        let text = document.querySelector(".text");
+        let resetbtn = document.querySelector("#reset_btn");
+        let newbtn = document.querySelector("#new_btn");
+        let turnX = true;
+        let count = 0;
+
+        const winPatterns = [
+            [0, 1, 2],
+            [0, 3, 6],
+            [0, 4, 8],
+            [1, 4, 7],
+            [2, 5, 8],
+            [2, 4, 6],
+            [3, 4, 5],
+            [6, 7, 8],
+        ];
+
+        btns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                if (turnX) {
+                    btn.innerText = "X";
+                    turnX = false;
+                }
+                else {
+                    btn.innerText = "O";
+                    turnX = true;
+                }
+                btn.disabled = true;
+                count++;
+                let isWinner = checkWinner();
+
+                if (count === 9 && !isWinner) {
+                    gameDraw();
+                }
+            });
+        });
+
+        const checkWinner = () => {
+            for (let pattern of winPatterns) {
+                let pos1 = btns[pattern[0]].innerText;
+                let pos2 = btns[pattern[1]].innerText;
+                let pos3 = btns[pattern[2]].innerText;
+
+                if (pos1 != "" && pos2 != "" && pos3 != "") {
+                    if (pos1 == pos2 && pos2 == pos3) {
+                        showWinner(pos1);
+                        return true;
+                    }
+                }
+            }
+        }
+        const showWinner = (winner) => {
+            text.innerText = `Winner is ${winner}`;
+            textbox.classList.remove("hide");
+            disableBtns();
+        }
+
+        const disableBtns = () => {
+            for (let btn of btns) {
+                btn.disabled = true;
+            }
+        }
+
+        const resetGame = () => {
+            turnX = true;
+            count = 0;
+            enableBtns();
+            textbox.classList.add("hide");
+        }
+        const enableBtns = () => {
+            for (let btn of btns) {
+                btn.disabled = false;
+                btn.innerText = "";
+            }
+        }
+
+        const gameDraw = () => {
+            text.innerText = "Game was a Draw.";
+            textbox.classList.remove("hide");
+            disableBtns();
+        };
+
+        newbtn.addEventListener("click", resetGame);
+        resetbtn.addEventListener("click", resetGame);
+    </script>
+    <script src="js/jquery.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
